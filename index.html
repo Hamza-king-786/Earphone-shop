@@ -1,0 +1,243 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Soundwind — Headphones</title>
+
+  <!-- Google font + icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Small inline script to avoid FOUC on toggle icon -->
+  <script>document.documentElement.classList.add('js-ready');</script>
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <i class="bx bx-headphone"></i>
+        <span class="brand-text">Soundwind</span>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active"><i class="bx bx-home"></i><span>Home</span></button>
+        <button class="menu-item"><i class="bx bx-compass"></i><span>Explore</span></button>
+        <button class="menu-item"><i class="bx bx-heart"></i><span>Saved</span></button>
+        <button class="menu-item"><i class="bx bx-shopping-bag"></i><span>Cart</span></button>
+        <button class="menu-item"><i class="bx bx-dollar-circle"></i><span>Selling</span></button>
+        <button class="menu-item"><i class="bx bx-user"></i><span>Profile</span></button>
+        <button class="menu-item"><i class="bx bx-history"></i><span>History</span></button>
+        <button class="menu-item"><i class="bx bx-message"></i><span>Contact</span></button>
+        <button class="menu-item"><i class="bx bx-cog"></i><span>Setting</span></button>
+      </nav>
+
+      <div class="help-card">
+        <div class="help-circle"><i class="bx bx-plus"></i></div>
+        <h4>Need Help</h4>
+        <p>Customer service is here to help you with orders and returns.</p>
+        <button class="btn-help">Customer Service</button>
+      </div>
+
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">
+        <i class="bx bx-chevron-left"></i>
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT + RIGHT PANEL -->
+    <main class="main">
+      <!-- HEADER -->
+      <header class="topbar">
+        <div class="top-left">
+          <button class="hamburger" id="hamburger"><i class="bx bx-menu"></i></button>
+          <div class="page-title">
+            <h1>Headphone</h1>
+            <p>For the top band</p>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <div class="search">
+            <i class="bx bx-search"></i>
+            <input type="search" placeholder="Search Product" aria-label="Search product" />
+            <button class="filters"><i class="bx bx-slider-alt"></i></button>
+          </div>
+
+          <div class="icons">
+            <button class="icon-btn"><i class="bx bx-envelope"></i></button>
+            <button class="icon-btn"><i class="bx bx-bell"></i></button>
+            <button class="icon-btn avatar"><i class="bx bx-user"></i></button>
+            <div class="cart-badge" id="cartCount">0</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT GRID -->
+      <section class="content-grid">
+        <!-- LEFT: main showcase + small cards -->
+        <div class="content-left">
+          <!-- Product showcase big card -->
+          <article class="showcase card">
+            <div class="showcase-left">
+              <img id="mainProductImg" src="images/g835SLOHDG-F-1-removebg-preview 1.png" alt="Beats Studio3" />
+            </div>
+
+            <div class="showcase-right">
+              <h2>Beats Studio3 Wireless Headphone</h2>
+              <div class="rating">
+                <span class="stars">★★★★★</span>
+                <small>(200+ Reviews)</small>
+              </div>
+              <p class="desc">Ergonomic on-ear controls with up to 22 hours of battery time. Crisp sound & comfortable fit.</p>
+
+              <div class="price-row">
+                <div class="price">
+                  <small>Price</small>
+                  <strong>$450.55</strong>
+                </div>
+
+                <div class="qty">
+                  <small>Qty</small>
+                  <div class="qty-control">
+                    <button class="decrease">−</button>
+                    <input type="number" min="1" value="1" id="qtyInput" />
+                    <button class="increase">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="color-row">
+                <small>Color</small>
+                <div class="colors">
+                  <button class="color-dot selected" data-img="images/g835SLOHDG-F-1-removebg-preview 1.png" style="background:#03f7f3;"></button>
+                  <button class="color-dot" data-img="images/c86bacda-2aa7-4869-99d5-92e698b299b7 1.png" style="background:#f10404;"></button>
+                  <button class="color-dot" data-img="images/f90eedf4-98e8-4d6b-9f54-76899266266c 1.png" style="background:#000000;"></button>
+                  <button class="color-dot" data-img="images/g835SLOHDG-F-1-removebg-preview 1.png" style="background:#03f7f3;"></button>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button class="icon-like"><i class="bx bx-heart"></i></button>
+                <button class="btn-outline" id="addToCart">Add to cart</button>
+                <button class="btn-primary" id="buyNow">Buy Now</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Small product carousel / row -->
+          <div class="small-products">
+            <div class="small-title">Related Products</div>
+            <div class="small-list" id="smallList">
+              <!-- example card -->
+              <article class="small-card">
+                <img src="images/g835SLOHDG-F-1-removebg-preview 1.png" alt="" />
+                <h4>Original Beats Pro</h4>
+                <p class="price">$33.38</p>
+                <div class="rating-mini">★ 4.9</div>
+                <button class="add-mini">+</button>
+              </article>
+
+              <article class="small-card">
+                <img src="images/c86bacda-2aa7-4869-99d5-92e698b299b7 1.png" alt="" />
+                <h4>Beats Studeo Pro</h4>
+                <p class="price">$43.38</p>
+                <div class="rating-mini">★ 4.8</div>
+                <button class="add-mini">+</button>
+              </article>
+
+              <article class="small-card">
+                <img src="images/f90eedf4-98e8-4d6b-9f54-76899266266c 1.png" alt="" />
+                <h4>Beats Studeo 3</h4>
+                <p class="price">$35.38</p>
+                <div class="rating-mini">★ 4.9</div>
+                <button class="add-mini">+</button>
+              </article>
+
+              <article class="small-card">
+                <img src="images/g835SLOHDG-F-1-removebg-preview 1.png" alt="" />
+                <h4>Beats Original</h4>
+                <p class="price">$53.00</p>
+                <div class="rating-mini">★ 4.7</div>
+                <button class="add-mini">+</button>
+              </article>
+            </div>
+          </div>
+
+          <!-- Explore / features -->
+          <div class="explore-cards">
+            <div class="feature-card"><strong>Popular top 10 brands</strong><p>400+ Orders & reviews</p></div>
+            <div class="feature-card"><strong>Newest Sellers</strong><p>460+ Orders & reviews</p></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: deals column -->
+        <aside class="deals">
+          <div class="right-banner card">
+            <h3>Summer headphones<br/>from top brands</h3>
+            <p><button class="btn-primary">Buy it Now</button></p>
+          </div>
+
+          <div class="deals-list card">
+            <div class="list-header">
+              <h4>Daily Deals</h4>
+              <a href="#">View All</a>
+            </div>
+
+            <ul>
+              <!-- Repeated list items -->
+              <li>
+                <img src="images/g835SLOHDG-F-1-removebg-preview 1.png" alt="" />
+                <div class="item-info">
+                  <strong>Bots New Headphone</strong>
+                  <small>256 Review And 1150 Order</small>
+                </div>
+                <div class="item-price">$45.5</div>
+              </li>
+
+              <li>
+                <img src="images/c86bacda-2aa7-4869-99d5-92e698b299b7 1.png" alt="" />
+                <div class="item-info">
+                  <strong>Best Headphones For</strong>
+                  <small>256 Review And 1150 Order</small>
+                </div>
+                <div class="item-price">$55.5</div>
+              </li>
+
+              <li>
+                <img src="images/f90eedf4-98e8-4d6b-9f54-76899266266c 1.png" alt="" />
+                <div class="item-info">
+                  <strong>headphones wireless</strong>
+                  <small>256 Review And 1150 Order</small>
+                </div>
+                <div class="item-price">$95.5</div>
+              </li>
+
+              <li>
+                <img src="images/g835SLOHDG-F-1-removebg-preview 1.png" alt="" />
+                <div class="item-info">
+                  <strong>Sony WH-1000XM4</strong>
+                  <small>256 Review And 1150 Order</small>
+                </div>
+                <div class="item-price">$125.5</div>
+              </li>
+
+              <!-- more can be added -->
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
